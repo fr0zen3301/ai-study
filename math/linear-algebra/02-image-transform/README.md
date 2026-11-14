@@ -50,23 +50,6 @@ A plain 90° turn needs no blending, because pixels just change places. Phones o
 
 `img[::k, ::k]` keeps every k-th row and every k-th column. The photo is 3840×2160, about 8.3 million pixels, and plotting that many dots with `scatter` is very slow. With k = 8 it becomes 480×270, about 130,000 dots, which is still enough to see the photo.
 
-### By the way, this is how image resolution works
-
-![resolution comparison](resolution-comparison.png)
-
-Different k values give the standard screen resolutions:
-
-| k | size | name | pixels kept |
-|---|------|------|-------------|
-| 1 | 3840×2160 | UHD (4K) | all, about 8.3 million |
-| 2 | 1920×1080 | Full HD | 1/4 |
-| 3 | 1280×720 | HD | 1/9 |
-| 8 | 480×270 | used in image_transform.py | 1/64 |
-
-Each side shrinks by k, so the pixel count shrinks by k × k. Fewer pixels means each pixel covers a bigger piece of the scene, so small details disappear. `resolution_comparison.py` shows this: the zoom panels show the same small area at each k, and the squares get bigger as k grows.
-
-How sharp a screen looks also depends on its size. The same 1920×1080 looks sharper on a phone than on a TV, because the pixels are packed tighter (more pixels per inch).
-
 Shrinking is a linear transformation too. The pixel at (i, j) in the small image came from (k·i, k·j) in the big one, so going from old coordinates to new ones divides both by k:
 
 ```
@@ -75,6 +58,8 @@ S = [ 1/k   0  ]
 ```
 
 S shrinks i-hat and j-hat to 1/k of their length. Unlike the rotation, most pixels land between whole-number spots, and `[::k, ::k]` throws those away. Real resize tools average the neighbors instead, which looks smoother.
+
+What k does to image quality is in "Side note: image resolution" at the end.
 
 ### np.indices
 
@@ -102,6 +87,25 @@ A JPG loads as whole numbers from 0 to 255 (`uint8`). `scatter` wants colors bet
 - `set_aspect("equal")` makes one unit on x as long as one unit on y. Without it, a rotated photo would look stretched.
 - `lim` is the largest coordinate before or after the move, plus a margin, so both pictures fit for any M.
 - `zorder`: the photo sits at 2, the grid at 3 on top of it, and the arrows at 4 on top of everything.
+
+## Side note: image resolution
+
+Shrinking with `[::k, ::k]` also changes how sharp the photo looks. This part is about resolution, not linear transformations.
+
+![resolution comparison](resolution-comparison.png)
+
+Different k values give the standard screen resolutions:
+
+| k | size | name | pixels kept |
+|---|------|------|-------------|
+| 1 | 3840×2160 | UHD (4K) | all, about 8.3 million |
+| 2 | 1920×1080 | Full HD | 1/4 |
+| 3 | 1280×720 | HD | 1/9 |
+| 8 | 480×270 | used in image_transform.py | 1/64 |
+
+Each side shrinks by k, so the pixel count shrinks by k × k. Fewer pixels means each pixel covers a bigger piece of the scene, so small details disappear. `resolution_comparison.py` shows this: the zoom panels show the same small area at each k, and the squares get bigger as k grows.
+
+How sharp a screen looks also depends on its size. The same 1920×1080 looks sharper on a phone than on a TV, because the pixels are packed tighter (more pixels per inch).
 
 ### resolution_comparison.py
 
