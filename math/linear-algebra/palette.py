@@ -2,6 +2,7 @@ import matplotlib.colors as mcolors
 
 I_HAT = "tab:green"
 J_HAT = "tab:red"
+K_HAT = "tab:purple"
 VECTOR = "tab:orange"
 GRID_AFTER = "tab:blue"
 GRID_BEFORE = "lightgray"
